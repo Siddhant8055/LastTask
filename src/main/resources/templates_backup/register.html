@@ -1,0 +1,29 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Register</title>
+    <link rel="stylesheet" href="/css/theme.css"/>
+    <script defer src="/js/ui.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="navbar"><div class="brand"><div class="logo">SB</div><h1>SimpleBlog</h1></div>
+            <div class="nav-links"><a th:href="@{/}">Home</a><button class="theme-toggle">🌓</button></div>
+        </header>
+        <main class="max-width-520">
+            <div class="panel">
+                <h2>Create account</h2>
+                <form th:action="@{/register}" method="post">
+                    <label>Username<input name="username" required/></label>
+                    <label>Password<input type="password" name="password" required/></label>
+                    <div class="inline-row"><button class="btn" type="submit">Register</button>
+                    <a th:href="@{/login}" class="btn ghost">Login</a></div>
+                    <div th:if="${error}" th:text="${error}" class="muted"></div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

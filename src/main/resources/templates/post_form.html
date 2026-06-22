@@ -1,0 +1,35 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Post Form</title>
+    <link rel="stylesheet" href="/css/theme.css"/>
+    <script defer src="/js/ui.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="navbar"><div class="brand"><div class="logo">SB</div><h1>SimpleBlog</h1></div>
+            <div class="nav-links"><a th:href="@{/}">Home</a><button class="theme-toggle">🌓</button></div>
+        </header>
+
+        <main class="max-width-900">
+            <div class="panel editor">
+                <h2 th:text="${post.id} == null ? 'New Post' : 'Edit Post'"></h2>
+                <form th:action="${post.id} == null ? @{/posts} : @{/posts/{id}/update(id=${post.id})}" method="post">
+                    <label>Title<input class="title" type="text" name="title" th:value="${post.title}" required/></label>
+                    <label>Content<textarea name="content" required th:text="${post.content}"></textarea></label>
+                    <div class="inline-row"><button class="btn" type="submit">Save</button>
+                        <button class="btn ghost" type="button" onclick="location.href='/'">Cancel</button></div>
+
+                    <div th:if="${post.id} != null" style="margin-top:12px">
+                        <form th:action="@{/posts/{id}/delete(id=${post.id})}" method="post">
+                            <button class="btn ghost" type="submit">Delete</button>
+                        </form>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

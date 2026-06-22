@@ -1,0 +1,53 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title th:text="${post.title}">Post</title>
+    <link rel="stylesheet" href="/css/theme.css"/>
+    <script defer src="/js/ui.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header class="navbar"><div class="brand"><div class="logo">SB</div><h1>SimpleBlog</h1></div>
+            <div class="nav-links"><a th:href="@{/}">Home</a><button class="theme-toggle">🌓</button></div>
+        </header>
+
+        <main class="main-grid" style="margin-top:18px">
+            <article>
+                <div class="post-card">
+                    <h2 th:text="${post.title}"></h2>
+                    <div class="post-meta">by <strong th:text="${post.author}"></strong> · <span th:text="${#dates.format(post.createdAt,'yyyy-MM-dd HH:mm')}"></span></div>
+                    <div style="margin-top:12px" th:utext="${post.content}"></div>
+                </div>
+
+                <section class="stack" style="margin-top:18px">
+                    <h3>Comments</h3>
+                    <div th:each="c : ${post.comments}" class="comment">
+                        <div class="avatar" data-author="" th:attr="data-author=${c.author}"></div>
+                        <div class="comment-body">
+                            <div th:text="${c.content}"></div>
+                            <div class="comment-meta">by <strong th:text="${c.author}"></strong> · <span th:text="${#dates.format(c.createdAt,'yyyy-MM-dd HH:mm')}"></span></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="stack" style="margin-top:18px">
+                    <h3>Add comment</h3>
+                    <form th:action="@{/posts/{id}/comments(id=${post.id})}" method="post">
+                        <label>Comment<textarea name="content" required></textarea></label>
+                        <div><button class="btn" type="submit">Add comment</button></div>
+                    </form>
+                </section>
+            </article>
+
+            <aside class="sidebar">
+                <div class="panel">
+                    <h3>About the author</h3>
+                    <p class="muted">Author info and post metadata will appear here.</p>
+                </div>
+            </aside>
+        </main>
+    </div>
+</body>
+</html>
